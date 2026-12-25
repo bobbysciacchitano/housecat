@@ -1,0 +1,6 @@
+version: "2"
+formatters:
+  enable: [gci, gofmt]
+  settings:
+    gci:
+      sections: [standard, default, localmodule]

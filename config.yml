@@ -1,0 +1,37 @@
+# Settings for housecat. The environment and .env win over this file. See README.md for every setting.
+host: 127.0.0.1
+port: 9000
+data_dir: data
+
+# Made at startup if they don't exist.
+buckets: []
+
+# Hosts that a bucket's name can come before, as in http://my-bucket.localhost:9000.
+domains: [localhost]
+
+# Who can use buckets from a browser, unless a bucket has a CORS configuration of its own.
+cors_allow_origins: ["*"]
+
+# Refuse presigned URLs that have the bucket in the path and not the host.
+strict: false
+
+log:
+  level: info
+  format: text
+
+# How webhooks are delivered. A delivery has failed after the last retry.
+delivery:
+  timeout: 10s
+  retry_waits: [1s, 2s, 5s, 10s, 20s, 30s]
+  # How many finished deliveries are kept, to look at and replay.
+  history: 1000
+
+# Where to send events. Secrets stay in the environment: token_env and password_env name the variables that hold them.
+webhooks: []
+#  - bucket: my-bucket            # every bucket, if left out
+#    url: http://localhost:3000/webhooks/storage
+#    filter: WHERE `key` REGEXP "^images/"
+#    token_env: STORAGE_WEBHOOK_TOKEN
+#  - url: http://localhost:3000/audit
+#    username: tigris
+#    password_env: AUDIT_PASSWORD
